@@ -25,9 +25,6 @@ p{max-width:62ch;text-wrap:pretty}
 .lead{font-size:20px;margin-top:14px}
 .note{font-size:15px}
 .damier{height:36px;background:repeating-conic-gradient(var(--encre) 0 25%,var(--creme) 0 50%) 0 0/36px 36px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:8px 26px;border:3px solid var(--encre);border-radius:99px;background:var(--rouge);color:#fff;font:700 18px/1.2 Jost,sans-serif;text-decoration:none;box-shadow:0 5px 0 var(--encre);cursor:pointer}
-.btn:hover{background:var(--rouge2)}.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--encre)}
-.btn[disabled]{opacity:.6;cursor:wait}
 :focus-visible{outline:3px solid var(--jaune);outline-offset:3px;box-shadow:0 0 0 3px var(--encre)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -40,19 +37,18 @@ header{position:sticky;top:0;z-index:9;background:var(--creme);border-bottom:3px
 header .in{display:flex;align-items:center;gap:22px;min-height:68px}
 .marque{font:700 30px/1 "Oleo Script",cursive;color:var(--rouge);text-decoration:none;margin-right:auto;white-space:nowrap}
 nav{display:flex;align-items:center;gap:22px}
-nav a:not(.btn){text-decoration:none;font-weight:500;padding:10px 0;white-space:nowrap}
-nav a:not(.btn):hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:var(--rouge)}
-nav .btn{min-height:44px;font-size:16px;padding:4px 18px;box-shadow:0 3px 0 var(--encre);white-space:nowrap}
+nav a{text-decoration:none;font-weight:500;padding:10px 0;white-space:nowrap}
+nav a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:var(--rouge)}
 #menu{display:none;min-height:44px;padding:0 16px;border:3px solid var(--encre);border-radius:99px;background:none;font:700 16px Jost,sans-serif;color:inherit;cursor:pointer}
 @media(max-width:940px){
 #menu{display:block}nav{display:none;position:absolute;inset:100% 0 auto;flex-direction:column;align-items:stretch;gap:0;background:var(--creme);border-bottom:3px solid var(--encre);padding:10px max(5vw,18px) 22px}
-nav.ouvert{display:flex}nav a:not(.btn){padding:12px 0;font-size:19px}nav .btn{margin-top:10px}}
+nav.ouvert{display:flex}nav a{padding:12px 0;font-size:19px}}
 </style>
 <header><div class="in">
   <a class="marque" href="#accueil">Flo's Diner</a>
   <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Menu principal">
-    <a href="#histoire">L'histoire</a><a href="#prestation">La prestation</a><a href="#triporteur">Le triporteur</a><a href="#carte">La carte</a><a href="#photos">Photos</a><a class="btn" href="#devis">Demander un devis</a>
+    <a href="#histoire">L'histoire</a><a href="#prestation">La prestation</a><a href="#triporteur">Le triporteur</a><a href="#carte">La carte</a><a href="#photos">Photos</a><a href="#contact">Contact</a>
   </nav>
 </div></header>
 
@@ -63,7 +59,7 @@ nav.ouvert{display:flex}nav a:not(.btn){padding:12px 0;font-size:19px}nav .btn{m
 #accueil::before{content:"";position:absolute;inset:0;background:var(--teal2);clip-path:polygon(62% 0,100% 0,100% 100%,38% 100%)}
 #accueil .in{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,4vw,60px);align-items:center}
 h1{font-size:clamp(50px,7.2vw,92px);line-height:1;color:var(--creme);-webkit-text-stroke:9px var(--rouge);paint-order:stroke fill;text-shadow:3px 4px 0 var(--encre),6px 8px 0 var(--encre);transform:rotate(-3deg);transform-origin:left;padding:6px}
-#accueil .lead{margin:30px 0 28px;font-size:21px;max-width:38ch}
+#accueil .lead{margin:30px 0 0;font-size:21px;max-width:38ch}
 .scene{position:relative;padding-bottom:26px}
 .scene .ph{border:4px solid var(--encre);border-radius:28px;box-shadow:0 0 0 7px var(--rouge),0 0 0 11px var(--encre);width:100%;aspect-ratio:1.42;object-fit:cover}
 .scene .logo{position:absolute;left:-46px;bottom:-26px;width:34%;border:4px solid var(--encre);border-radius:22px;transform:rotate(-5deg);box-shadow:5px 7px 0 var(--encre)}
@@ -74,7 +70,6 @@ h1{font-size:clamp(50px,7.2vw,92px);line-height:1;color:var(--creme);-webkit-tex
   <div>
     <h1>Le hot&nbsp;dog arrive chez&nbsp;vous</h1>
     <p class="lead">Florent installe son triporteur à votre fête, votre mariage ou votre séminaire et prépare devant vos invités des hot dogs généreux, en grande partie faits maison.</p>
-    <a class="btn" href="#devis">Demander un devis</a>
   </div>
   <div class="scene">
     <img class="ph" src="images/triporteur.jpg" width="1420" height="923" alt="Le triporteur Flo's Diner installé sous son parasol rouge, prêt à servir, avec ses mange-debout et son drapeau hot dog">
@@ -135,7 +130,7 @@ h1{font-size:clamp(50px,7.2vw,92px);line-height:1;color:var(--creme);-webkit-tex
       <ul><li>Séminaires et journées d'équipe</li><li>Inaugurations et portes ouvertes</li><li>Salons, soirées clients, fêtes du personnel</li></ul></div>
   </div>
   <ol class="etapes">
-    <li><h3>Vous racontez</h3><p>La date, le lieu, le nombre d'invités et vos envies.</p></li>
+    <li><h3>Vous racontez</h3><p>Par e-mail ou par téléphone : la date, le lieu, vos invités, vos envies.</p></li>
     <li><h3>Florent chiffre</h3><p>Vous recevez un devis détaillé, frais de déplacement inclus.</p></li>
     <li><h3>Le triporteur s'installe</h3><p>Parasol, mange-debout, comptoir : le décor arrive avec lui.</p></li>
     <li><h3>Vos invités se régalent</h3><p>Hot dogs chauds, chips, cookies et boissons fraîches.</p></li>
@@ -233,7 +228,7 @@ h1{font-size:clamp(50px,7.2vw,92px);line-height:1;color:var(--creme);-webkit-tex
     </ul>
   </div>
   <ul id="hotdogs"></ul>
-  <p class="note">Recettes et illustrations données en exemple. La carte définitive se compose avec vous. Signalez les allergies et régimes particuliers dans votre demande.</p>
+  <p class="note">Recettes et illustrations données en exemple. La carte définitive se compose avec vous. Signalez les allergies et régimes particuliers dans votre message.</p>
 </div></section>
 <section id="extras" class="band" aria-label="Chips, cookies et boissons"><div class="in"><ul>
   <li><svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="#171513" stroke-width="4"><path fill="#c98238" d="M50 6Q72 4 84 20Q98 36 93 56Q90 80 68 90Q46 99 26 86Q4 72 7 46Q12 12 50 6Z"/></g><g fill="#4a2413"><circle cx="36" cy="32" r="8"/><circle cx="64" cy="28" r="6"/><circle cx="72" cy="54" r="9"/><circle cx="46" cy="58" r="7"/><circle cx="26" cy="60" r="5"/><circle cx="58" cy="78" r="6"/></g></svg><div><h3>Cookies maison</h3><p>Préparés par Florent, moelleux au cœur, pour finir sur une note sucrée.</p></div></li>
@@ -296,39 +291,36 @@ h1{font-size:clamp(50px,7.2vw,92px);line-height:1;color:var(--creme);-webkit-tex
 </div></section>
 
 <!-- ================= CONTACT ================= -->
+<!-- TÉLÉPHONE ET E-MAIL À REMPLACER : ici (dans le lien et dans le texte) et l'e-mail aussi en pied de page -->
 <style>
-#devis .in{max-width:900px}
-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px;margin-top:32px}
-form .l{grid-column:1/-1}
-form label{display:block;font-weight:600;margin-bottom:6px}
-form label small{font-weight:400;font-size:15px}
-input,select,textarea{width:100%;min-height:52px;padding:10px 16px;border:3px solid var(--encre);border-radius:14px;background:#fff;color:var(--encre);font:17px/1.4 Jost,sans-serif}
-textarea{min-height:140px;resize:vertical}
-.ok-rgpd{display:flex;gap:12px;align-items:flex-start}
-.ok-rgpd input{flex:none;width:24px;min-height:24px;height:24px;margin:1px 0 0;accent-color:var(--rouge)}
-form .ok-rgpd label{font-weight:400;margin:0}
-.miel{position:absolute;left:-9999px}
-#etat:not(:empty){padding:14px 18px;border:3px solid var(--encre);border-radius:14px;background:var(--jaune);font-weight:600;max-width:none}
-#etat.ok{background:var(--clair)}
-@media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}}
+#contact .in{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:32px clamp(32px,5vw,72px);align-items:center}
+#contact .lead+p{margin-top:14px}
+#contact ul{margin-top:22px;border-top:3px solid var(--encre)}
+#contact li{padding:11px 0;border-bottom:3px solid var(--encre);font-weight:500}
+.plaque{background:var(--rouge2);color:#fff;border:4px solid var(--encre);border-radius:32px;box-shadow:0 0 0 7px var(--creme),0 0 0 11px var(--encre);margin:11px;padding:clamp(24px,3.4vw,44px)}
+.plaque dt{font-size:18px}.plaque dd+dt{margin-top:26px}
+.plaque a{display:inline-block;font-weight:700;line-height:1.25;padding:6px 0;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:var(--jaune);overflow-wrap:anywhere}
+.plaque a:hover{color:var(--jaune)}
+.plaque .tel{font:700 clamp(38px,4.6vw,56px)/1.15 "Oleo Script",cursive;white-space:nowrap}
+.plaque .mail{font-size:clamp(18px,2vw,25px)}
+@media(max-width:860px){#contact .in{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="devis" class="band"><div class="in">
-  <h2>Parlez-nous de votre événement</h2>
-  <p class="lead">Quelques lignes suffisent. Florent vous répond avec un devis adapté, sans engagement.</p>
-  <form id="formulaire" action="contact.php" method="post">
-    <div><label for="nom">Votre nom</label><input id="nom" name="nom" autocomplete="name" maxlength="100" required></div>
-    <div><label for="email">Votre e-mail</label><input id="email" name="email" type="email" autocomplete="email" maxlength="150" required></div>
-    <div><label for="tel">Téléphone <small>(facultatif)</small></label><input id="tel" name="tel" type="tel" autocomplete="tel" maxlength="30"></div>
-    <div><label for="type">Type d'événement</label><select id="type" name="type"><option>Fête privée</option><option>Mariage</option><option>Événement d'entreprise</option><option>Fête locale ou associative</option><option>Autre</option></select></div>
-    <div><label for="date">Date envisagée <small>(facultatif)</small></label><input id="date" name="date" type="date"></div>
-    <div><label for="convives">Nombre de personnes</label><input id="convives" name="convives" type="number" min="1" max="5000" inputmode="numeric" required></div>
-    <div class="l"><label for="lieu">Ville ou code postal</label><input id="lieu" name="lieu" maxlength="120" required></div>
-    <div class="l"><label for="message">Votre projet</label><textarea id="message" name="message" maxlength="4000" placeholder="Horaires, envies, lieu, allergies à signaler" required></textarea></div>
-    <div class="miel" aria-hidden="true"><label for="site">Ne pas remplir</label><input id="site" name="site" tabindex="-1" autocomplete="off"></div>
-    <div class="l ok-rgpd"><input id="accord" name="accord" type="checkbox" value="oui" required><label for="accord">J'accepte que ces informations soient utilisées pour répondre à ma demande.</label></div>
-    <div class="l"><button class="btn" id="envoyer" type="submit">Envoyer ma demande</button></div>
-    <p class="l" id="etat" role="status"></p>
-  </form>
+<section id="contact" class="band"><div class="in">
+  <div>
+    <h2>Parlez-moi de votre projet et de vos invités</h2>
+    <p class="lead">Écrivez-moi quelques lignes par e-mail, et discutons ensemble du tarif.</p>
+    <p>Pour vous répondre au plus juste, j'ai surtout besoin de savoir :</p>
+    <ul>
+      <li>La date et le lieu de l'événement</li>
+      <li>Le nombre d'invités, adultes et enfants</li>
+      <li>L'occasion et l'ambiance que vous imaginez</li>
+      <li>Vos envies côté carte, et les allergies éventuelles</li>
+    </ul>
+  </div>
+  <dl class="plaque">
+    <dt>Par e-mail</dt><dd><a class="mail" href="mailto:contact@votre-domaine.fr">contact@votre-domaine.fr</a></dd>
+    <dt>Par téléphone</dt><dd><a class="tel" href="tel:+33600000000">06 00 00 00 00</a></dd>
+  </dl>
 </div></section>
 </main>
 
@@ -347,7 +339,7 @@ footer summary{cursor:pointer;padding:10px 0;font-weight:600}footer details p{fo
   <div><b>Flo's Diner</b><p>Triporteur à hot dogs, au départ de Poitiers.</p><p><a href="mailto:contact@votre-domaine.fr">contact@votre-domaine.fr</a></p></div>
   <details><summary>Mentions légales et données personnelles</summary>
     <p>Éditeur, statut, adresse, SIRET et hébergeur : à compléter avant la mise en ligne.</p>
-    <p>Les informations du formulaire servent uniquement à répondre à votre demande. Elles sont transmises par e-mail et ne sont pas enregistrées sur le site. Vous pouvez demander leur consultation ou leur suppression à l'adresse ci-contre. Ce site n'utilise aucun cookie.</p></details>
+    <p>Les informations que vous envoyez par e-mail ou donnez par téléphone servent uniquement à répondre à votre demande. Le site n'en collecte aucune. Vous pouvez demander leur consultation ou leur suppression à l'adresse ci-contre. Ce site n'utilise aucun cookie.</p></details>
 </div></footer>
 
 <script>
@@ -393,20 +385,6 @@ $('menu').onclick=()=>ouvrir(!$('nav').classList.contains('ouvert'));
 $('nav').onclick=e=>e.target.closest('a')&&ouvrir(false);
 addEventListener('keydown',e=>e.key==='Escape'&&ouvrir(false));
 
-/* Formulaire */
-const jour=new Date();$('date').min=[jour.getFullYear(),jour.getMonth()+1,jour.getDate()].map(n=>String(n).padStart(2,'0')).join('-');
-$('formulaire').onsubmit=async e=>{
-  e.preventDefault();
-  const f=e.target,b=$('envoyer'),m=$('etat'),dire=(t,ok)=>{m.className=ok?'l ok':'l';m.textContent=t};
-  if(location.protocol==='file:'||/claude/.test(location.hostname))return dire("Ceci est un aperçu : rien n'a été envoyé. Le formulaire fonctionnera une fois le site en ligne.");
-  b.disabled=true;dire('Envoi en cours…');
-  try{
-    const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}),j=await r.json();
-    if(j.ok)f.reset();
-    dire(j.message,j.ok);
-  }catch{dire("Votre demande n'est pas partie. Réessayez, ou écrivez à contact@votre-domaine.fr.")}
-  b.disabled=false;
-};
 }
 </script>
 </body>

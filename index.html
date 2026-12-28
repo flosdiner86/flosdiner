@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flo's Diner, triporteur à hot dogs</title>
+<meta name="description" content="Flo's Diner : le triporteur à hot dogs de Florent s'installe chez vous ou dans votre entreprise. Recettes en grande partie maison, autonome au gaz, sur devis au départ de Poitiers.">
+<link rel="icon" href="images/favicon.png">
+<style>
+@font-face{font-family:"Oleo Script";src:url(fonts/oleo-script-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Jost;src:url(fonts/jost.woff2) format("woff2");font-weight:100 900;font-display:swap}
+/* Couleurs relevées sur le logo et la photo */
+:root{color-scheme:light;--creme:#fdf1db;--rouge:#e3173f;--rouge2:#b80f30;--teal:#0b7d7a;--teal2:#075a58;--clair:#8fd8d0;--jaune:#ffcb2e;--encre:#171513}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--creme);color:var(--encre);font:17px/1.55 Jost,Futura,"Century Gothic",sans-serif;overflow-x:clip}
+img,svg{max-width:100%;display:block}img{height:auto}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2{font:700 clamp(36px,5vw,56px)/1.05 "Oleo Script",Lobster,cursive;text-wrap:balance}
+h3{font-size:22px;font-weight:700;line-height:1.2}
+a{color:inherit}
+p{max-width:62ch;text-wrap:pretty}
+.band{padding:clamp(56px,7vw,100px) max(5vw,18px)}
+.in{max-width:1200px;margin:auto}
+.lead{font-size:20px;margin-top:14px}
+.note{font-size:15px}
+.damier{height:36px;background:repeating-conic-gradient(var(--encre) 0 25%,var(--creme) 0 50%) 0 0/36px 36px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:8px 26px;border:3px solid var(--encre);border-radius:99px;background:var(--rouge);color:#fff;font:700 18px/1.2 Jost,sans-serif;text-decoration:none;box-shadow:0 5px 0 var(--encre);cursor:pointer}
+.btn:hover{background:var(--rouge2)}.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--encre)}
+.btn[disabled]{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid var(--jaune);outline-offset:3px;box-shadow:0 0 0 3px var(--encre)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ================= MENU ================= -->
+<style>
+header{position:sticky;top:0;z-index:9;background:var(--creme);border-bottom:3px solid var(--encre);padding:0 max(5vw,18px)}
+header .in{display:flex;align-items:center;gap:22px;min-height:68px}
+.marque{font:700 30px/1 "Oleo Script",cursive;color:var(--rouge);text-decoration:none;margin-right:auto;white-space:nowrap}
+nav{display:flex;align-items:center;gap:22px}
+nav a:not(.btn){text-decoration:none;font-weight:500;padding:10px 0;white-space:nowrap}
+nav a:not(.btn):hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:var(--rouge)}
+nav .btn{min-height:44px;font-size:16px;padding:4px 18px;box-shadow:0 3px 0 var(--encre);white-space:nowrap}
+#menu{display:none;min-height:44px;padding:0 16px;border:3px solid var(--encre);border-radius:99px;background:none;font:700 16px Jost,sans-serif;color:inherit;cursor:pointer}
+@media(max-width:940px){
+#menu{display:block}nav{display:none;position:absolute;inset:100% 0 auto;flex-direction:column;align-items:stretch;gap:0;background:var(--creme);border-bottom:3px solid var(--encre);padding:10px max(5vw,18px) 22px}
+nav.ouvert{display:flex}nav a:not(.btn){padding:12px 0;font-size:19px}nav .btn{margin-top:10px}}
+</style>
+<header><div class="in">
+  <a class="marque" href="#accueil">Flo's Diner</a>
+  <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Menu principal">
+    <a href="#histoire">L'histoire</a><a href="#prestation">La prestation</a><a href="#triporteur">Le triporteur</a><a href="#carte">La carte</a><a href="#photos">Photos</a><a class="btn" href="#devis">Demander un devis</a>
+  </nav>
+</div></header>
+
+<main>
+<!-- ================= ACCUEIL ================= -->
+<style>
+#accueil{background:var(--teal);color:var(--creme);position:relative;overflow:hidden;padding-block:clamp(36px,5vw,72px) clamp(56px,7vw,96px)}
+#accueil::before{content:"";position:absolute;inset:0;background:var(--teal2);clip-path:polygon(62% 0,100% 0,100% 100%,38% 100%)}
+#accueil .in{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,4vw,60px);align-items:center}
+h1{font-size:clamp(50px,7.2vw,92px);line-height:1;color:var(--creme);-webkit-text-stroke:9px var(--rouge);paint-order:stroke fill;text-shadow:3px 4px 0 var(--encre),6px 8px 0 var(--encre);transform:rotate(-3deg);transform-origin:left;padding:6px}
+#accueil .lead{margin:30px 0 28px;font-size:21px;max-width:38ch}
+.scene{position:relative;padding-bottom:26px}
+.scene .ph{border:4px solid var(--encre);border-radius:28px;box-shadow:0 0 0 7px var(--rouge),0 0 0 11px var(--encre);width:100%;aspect-ratio:1.42;object-fit:cover}
+.scene .logo{position:absolute;left:-46px;bottom:-26px;width:34%;border:4px solid var(--encre);border-radius:22px;transform:rotate(-5deg);box-shadow:5px 7px 0 var(--encre)}
+.scene svg{position:absolute;left:-44px;top:-54px;width:118px}
+@media(max-width:860px){#accueil .in{grid-template-columns:minmax(0,1fr)}.scene{margin:14px 11px 0}.scene .logo{left:-8px;width:32%}.scene svg{width:84px;left:-18px;top:-40px}}
+</style>
+<section id="accueil" class="band"><div class="in">
+  <div>
+    <h1>Le hot&nbsp;dog arrive chez&nbsp;vous</h1>
+    <p class="lead">Florent installe son triporteur à votre fête, votre mariage ou votre séminaire et prépare devant vos invités des hot dogs généreux, en grande partie faits maison.</p>
+    <a class="btn" href="#devis">Demander un devis</a>
+  </div>
+  <div class="scene">
+    <img class="ph" src="images/triporteur.jpg" width="1420" height="923" alt="Le triporteur Flo's Diner installé sous son parasol rouge, prêt à servir, avec ses mange-debout et son drapeau hot dog">
+    <img class="logo" src="images/logo.jpg" width="800" height="800" alt="Logo Flo's Diner">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><g stroke="#171513" stroke-width="3" stroke-linejoin="round"><path fill="#e3173f" d="M60 4l6 40 26-22-19 29 43 9-43 9 19 29-26-22-6 40-6-40-26 22 19-29-43-9 43-9-19-29 26 22z"/><path fill="#fdf1db" stroke="none" d="M60 20l3 32 36 8-36 3-3 38-3-38-36-3 36-8z"/><circle cx="60" cy="7" r="5" fill="#e3173f"/><circle cx="60" cy="113" r="5" fill="#e3173f"/><circle cx="94" cy="21" r="5" fill="#e3173f"/><circle cx="26" cy="99" r="5" fill="#e3173f"/></g></svg>
+  </div>
+</div></section>
+<div class="damier" aria-hidden="true"></div>
+
+<!-- ================= L'HISTOIRE ================= -->
+<style>
+#histoire .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
+#histoire img{width:100%;border:4px solid var(--encre);border-radius:50%;aspect-ratio:1;object-fit:cover;box-shadow:0 0 0 8px var(--rouge),0 0 0 12px var(--encre),0 0 0 18px var(--teal),0 0 0 22px var(--encre);max-width:400px;margin:22px auto}
+#histoire p+p{margin-top:14px}
+.route{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:34px;border-top:6px solid var(--encre)}
+.route li{position:relative;padding:26px 12px 0 0;line-height:1.35}
+.route li::before{content:"";position:absolute;top:-16px;left:0;width:26px;height:26px;border:5px solid var(--encre);border-radius:50%;background:var(--jaune)}
+.route li:last-child::before{background:var(--rouge)}
+.route b{display:block;font:700 26px/1.2 "Oleo Script",cursive;color:var(--rouge2)}
+@media(max-width:800px){#histoire .in{grid-template-columns:minmax(0,1fr)}#histoire img{max-width:300px}}
+</style>
+<section id="histoire" class="band"><div class="in">
+  <img src="images/service.jpg" width="580" height="580" loading="lazy" alt="En service derrière le comptoir du triporteur, casquette jaune et tablier rouge">
+  <div>
+    <h2>Florent a quitté son restaurant, pas ses fourneaux</h2>
+    <p class="lead">Restaurateur bien connu à Orléans, puis à Poitiers, Florent a passé sa carrière à recevoir. Aujourd'hui, c'est lui qui se déplace.</p>
+    <p>Il a fait réaliser un triporteur sur mesure, pensé pour une seule chose : cuisiner et servir de très bons hot dogs n'importe où. Le métier reste le même, avec des produits choisis, des recettes travaillées et le plaisir de voir les gens se régaler. Seule la salle change : c'est votre jardin, votre cour ou le parking de votre entreprise.</p>
+    <ol class="route">
+      <li><b>Orléans</b>Les années restaurant</li>
+      <li><b>Poitiers</b>La suite de l'aventure</li>
+      <li><b>Chez vous</b>Le triporteur prend la route</li>
+    </ol>
+  </div>
+</div></section>
+
+<!-- ================= LA PRESTATION ================= -->
+<style>
+#prestation{background:var(--rouge2);color:#fff}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:36px;border:4px solid var(--encre);border-radius:32px;overflow:hidden}
+.duo>div{padding:clamp(24px,3.4vw,44px)}
+.duo>div:first-child{background:var(--creme);color:var(--encre)}
+.duo>div:last-child{background:var(--jaune);color:var(--encre);border-left:4px solid var(--encre)}
+.duo h3{font:700 34px/1.1 "Oleo Script",cursive;margin-bottom:10px}
+.duo li{padding:9px 0;border-top:2px solid #17151333;font-weight:500}.duo ul{margin-top:16px}
+.etapes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:44px;counter-reset:e}
+.etapes li{counter-increment:e}
+.etapes li::before{content:counter(e);display:block;font:700 54px/1 "Oleo Script",cursive;color:var(--jaune);margin-bottom:6px}
+@media(max-width:800px){.duo{grid-template-columns:minmax(0,1fr)}.duo>div:last-child{border-left:0;border-top:4px solid var(--encre)}.etapes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.etapes{grid-template-columns:minmax(0,1fr);gap:20px}}
+</style>
+<section id="prestation" class="band"><div class="in">
+  <h2>Un vrai diner ambulant pour votre événement</h2>
+  <p class="lead">Le triporteur vient jusqu'à vous avec tout le nécessaire. Vos invités choisissent, Florent prépare et sert à la minute.</p>
+  <div class="duo">
+    <div><h3>Chez les particuliers</h3><p>Un repas convivial où personne ne reste coincé en cuisine, vous compris.</p>
+      <ul><li>Anniversaires et fêtes de famille</li><li>Mariages, brunchs du lendemain, baptêmes</li><li>Fêtes de quartier et soirées entre amis</li></ul></div>
+    <div><h3>En entreprise</h3><p>Une pause déjeuner qui change du plateau-repas et fait sortir tout le monde des bureaux.</p>
+      <ul><li>Séminaires et journées d'équipe</li><li>Inaugurations et portes ouvertes</li><li>Salons, soirées clients, fêtes du personnel</li></ul></div>
+  </div>
+  <ol class="etapes">
+    <li><h3>Vous racontez</h3><p>La date, le lieu, le nombre d'invités et vos envies.</p></li>
+    <li><h3>Florent chiffre</h3><p>Vous recevez un devis détaillé, frais de déplacement inclus.</p></li>
+    <li><h3>Le triporteur s'installe</h3><p>Parasol, mange-debout, comptoir : le décor arrive avec lui.</p></li>
+    <li><h3>Vos invités se régalent</h3><p>Hot dogs chauds, chips, cookies et boissons fraîches.</p></li>
+  </ol>
+</div></section>
+
+<!-- ================= LE TRIPORTEUR ================= -->
+<style>
+#triporteur{background:var(--teal2);color:var(--creme)}
+#triporteur .haut{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:28px}
+#triporteur text{font:600 21px Jost,sans-serif;fill:var(--creme)}
+.gaz{background:var(--jaune);color:var(--encre);border:4px solid var(--encre);border-radius:28px;padding:clamp(22px,3vw,36px)}
+.gaz b{display:block;font:700 clamp(40px,5vw,58px)/1 "Oleo Script",cursive;margin-bottom:12px}
+.gaz p+p{margin-top:10px}
+.specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 28px;margin-top:40px}
+.specs div{border-top:3px solid var(--clair);padding-top:12px}
+.specs dt{font-size:16px}.specs dd{font-size:27px;font-weight:700;line-height:1.2}
+#triporteur .note{margin-top:26px;color:var(--clair)}
+@media(max-width:860px){#triporteur .haut{grid-template-columns:minmax(0,1fr)}.specs{grid-template-columns:repeat(2,minmax(0,1fr))}#triporteur text{font-size:27px}}
+</style>
+<section id="triporteur" class="band"><div class="in">
+  <h2>Une cuisine complète sur trois roues</h2>
+  <div class="haut">
+    <svg viewBox="0 0 900 570" role="img" aria-label="Schéma du triporteur vu de côté : 2,80 m de long, 2,20 m de haut avec le parasol, parasol de 2,30 m">
+      <defs><pattern id="tole" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#b9c4c4"/><path d="M3 8l5-5M14 3l5 5M8 14l-5 5M14 19l5-5" stroke="#eef4f3" stroke-width="3" stroke-linecap="round"/></pattern></defs>
+      <path d="M60 482H770" stroke="#8fd8d0" stroke-width="4"/>
+      <g stroke="#171513" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M330 60V260" stroke="#171513" stroke-width="10"/>
+        <path fill="#e3173f" d="M90 142Q180 48 330 38Q480 48 570 142L560 176Q530 160 500 176Q460 160 420 178Q375 160 330 180Q285 160 240 178Q200 160 160 176Q130 160 100 176Z"/>
+        <path fill="none" stroke="#b80f30" d="M330 40Q250 80 240 172M330 40Q410 80 420 172"/><circle cx="330" cy="32" r="8" fill="#171513"/>
+        <path fill="none" stroke="#fdf1db" stroke-width="15" d="M468 425Q540 452 585 412L612 285M585 412L655 408M625 300L655 408"/>
+        <circle cx="655" cy="412" r="67" fill="none" stroke="#171513" stroke-width="13"/><circle cx="655" cy="412" r="57" fill="none" stroke="#b9c4c4" stroke-width="4"/><path stroke="#b9c4c4" stroke-width="2" d="M655 357V467M600 412H710M616 373L694 451M694 373L616 451"/><circle cx="655" cy="412" r="9" fill="#b9c4c4"/>
+        <circle cx="575" cy="425" r="16" fill="#b9c4c4"/>
+        <path fill="none" stroke-width="9" d="M480 262V214Q482 198 506 200L524 206"/>
+        <rect x="480" y="262" width="235" height="18" fill="#b9c4c4"/>
+        <rect x="606" y="196" width="96" height="66" rx="7" fill="#e3173f"/><rect x="600" y="184" width="108" height="18" rx="6" fill="#fdf1db"/>
+        <path fill="#8fd8d0" d="M530 246Q532 212 562 212Q592 212 594 246Z"/><path d="M522 247H602M562 247V260"/>
+        <rect x="190" y="206" width="110" height="46" rx="5" fill="#dfe8e7"/><path fill="none" stroke-width="3" d="M205 220H285M205 233H285"/>
+        <g fill="#fdf1db"><path d="M142 252V222L149 208L156 222V252Z"/><path fill="#ffcb2e" d="M162 252V222L169 208L176 222V252Z"/></g>
+        <rect x="128" y="250" width="354" height="16" rx="4" fill="#dfe8e7"/>
+        <rect x="150" y="266" width="320" height="164" fill="url(#tole)"/>
+        <rect x="352" y="288" width="98" height="120" rx="12" fill="#171513"/><rect x="372" y="322" width="58" height="80" rx="16" fill="#ffcb2e"/><path fill="#ffcb2e" d="M390 322V306H412V322"/><path d="M382 356H420" stroke-width="4"/>
+        <rect x="172" y="288" width="160" height="76" rx="12" fill="#e3173f"/>
+        <circle cx="262" cy="428" r="54" fill="#075a58" stroke-width="13"/><circle cx="262" cy="428" r="44" fill="none" stroke="#b9c4c4" stroke-width="4"/><path stroke="#b9c4c4" stroke-width="2" d="M262 386V470M220 428H304M232 398L292 458M292 398L232 458"/><circle cx="262" cy="428" r="8" fill="#b9c4c4"/>
+      </g>
+      <text x="252" y="341" text-anchor="middle" style="font:700 44px 'Oleo Script',cursive">Flo's</text>
+      <g stroke="#8fd8d0" stroke-width="3" fill="none"><path d="M128 505V533M722 505V533M128 519H722M758 24H788M758 482H788M773 24V482"/><path d="M90 0V20M570 0V20M90 10H570"/></g>
+      <rect x="370" y="503" width="110" height="34" fill="#075a58"/><text x="425" y="528" text-anchor="middle">2,80 m</text>
+      <text x="786" y="262">2,20 m</text><text x="582" y="18">2,30 m</text>
+    </svg>
+    <div class="gaz"><b>Aucune prise à prévoir</b><p>Le triporteur fonctionne au gaz et emporte sa propre bouteille. La cuisson et le maintien au chaud ne demandent pas de branchement électrique.</p><p>Jardin, parc, cour, parking, prairie : il suffit d'un sol à peu près plat et d'un accès pour l'amener.</p></div>
+  </div>
+  <!-- DIMENSIONS PROVISOIRES : à remplacer ici et dans le schéma ci-dessus -->
+  <dl class="specs">
+    <div><dt>Longueur</dt><dd>2,80 m</dd></div>
+    <div><dt>Largeur</dt><dd>1,00 m</dd></div>
+    <div><dt>Hauteur, parasol ouvert</dt><dd>2,20 m</dd></div>
+    <div><dt>Poids en service</dt><dd>180 kg</dd></div>
+    <div><dt>Énergie</dt><dd>Gaz en bouteille</dd></div>
+    <div><dt>Autonomie de cuisson</dt><dd>6 heures</dd></div>
+    <div><dt>Installation</dt><dd>30 minutes</dd></div>
+    <div><dt>Emplacement conseillé</dt><dd>4 × 3 m</dd></div>
+  </dl>
+  <p class="note">Valeurs provisoires, à confirmer avec les mesures réelles du triporteur.</p>
+</div></section>
+<div class="damier" aria-hidden="true"></div>
+
+<!-- ================= LA CARTE ================= -->
+<style>
+.qualite{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:20px clamp(28px,5vw,72px);align-items:start}
+.qualite ul{border-top:3px solid var(--encre)}
+.qualite li{padding:13px 0;border-bottom:3px solid var(--encre)}
+.qualite li b{color:var(--rouge2);font-weight:700}
+#hotdogs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 28px;margin-top:48px}
+.art{border:4px solid var(--encre);border-radius:24px;overflow:hidden;aspect-ratio:1.5;background:var(--clair);display:grid;place-items:center}
+.art img{width:100%;height:100%;object-fit:cover}.art svg{width:100%}
+#hotdogs li:nth-child(3n+2) .art{background:var(--jaune)}#hotdogs li:nth-child(3n) .art{background:#f58aa0}
+#hotdogs h3{font:700 29px/1.1 "Oleo Script",cursive;margin:16px 0 4px}
+#carte>.in>.note{margin-top:30px}
+#extras{background:var(--jaune);border-block:4px solid var(--encre);padding-block:clamp(40px,5vw,64px)}
+#extras ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+#extras li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:18px;align-items:center}
+#extras h3{font:700 30px/1.1 "Oleo Script",cursive;margin-bottom:4px}
+@media(max-width:960px){#extras ul{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.qualite{grid-template-columns:minmax(0,1fr)}#hotdogs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#hotdogs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="carte" class="band"><div class="in">
+  <div class="qualite">
+    <div><h2>Simple, généreux et surtout bien fait</h2><p class="lead">Un bon hot dog tient à peu de choses, alors chacune compte. Florent travaille en restaurateur : il choisit ses produits et prépare la plus grande partie de la carte lui-même.</p></div>
+    <ul>
+      <li><b>En grande partie maison.</b> Les recettes sont celles de Florent, préparées par ses soins.</li>
+      <li><b>Des ingrédients choisis.</b> La qualité du pain et de la saucisse d'abord, les garnitures ensuite.</li>
+      <li><b>Assemblé à la minute.</b> Chaque hot dog est garni devant vos invités et servi chaud.</li>
+    </ul>
+  </div>
+  <ul id="hotdogs"></ul>
+  <p class="note">Recettes et illustrations données en exemple. La carte définitive se compose avec vous. Signalez les allergies et régimes particuliers dans votre demande.</p>
+</div></section>
+<section id="extras" class="band" aria-label="Chips, cookies et boissons"><div class="in"><ul>
+  <li><svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="#171513" stroke-width="4"><path fill="#c98238" d="M50 6Q72 4 84 20Q98 36 93 56Q90 80 68 90Q46 99 26 86Q4 72 7 46Q12 12 50 6Z"/></g><g fill="#4a2413"><circle cx="36" cy="32" r="8"/><circle cx="64" cy="28" r="6"/><circle cx="72" cy="54" r="9"/><circle cx="46" cy="58" r="7"/><circle cx="26" cy="60" r="5"/><circle cx="58" cy="78" r="6"/></g></svg><div><h3>Cookies maison</h3><p>Préparés par Florent, moelleux au cœur, pour finir sur une note sucrée.</p></div></li>
+  <li><svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="#171513" stroke-width="4" stroke-linejoin="round"><g fill="#ffe08a"><ellipse cx="34" cy="28" rx="20" ry="13" transform="rotate(-35 34 28)"/><ellipse cx="66" cy="26" rx="20" ry="13" transform="rotate(30 66 26)"/><ellipse cx="50" cy="36" rx="22" ry="13"/></g><path fill="#e3173f" d="M14 42L24 94H76L86 42Z"/><path stroke="none" fill="#fdf1db" d="M31 44L37 92H46L44 44ZM56 44L54 92H63L69 44Z"/><path fill="none" d="M14 42L24 94H76L86 42Z"/></g></svg><div><h3>Chips artisanales</h3><p>Croustillantes et dorées, l'accompagnement naturel du hot dog.</p></div></li>
+  <li><svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="#171513" stroke-width="4" stroke-linejoin="round"><path fill="none" stroke-width="7" d="M56 26L64 4L78 4"/><path fill="#fdf1db" d="M22 26H78L70 95H30Z"/><path fill="#0b7d7a" d="M25 48H75L72 74H28Z"/><path fill="#fdf1db" d="M17 20H83V31H17Z"/></g></svg><div><h3>Boissons fraîches</h3><p>Servies bien froides depuis la glacière, à choisir selon vos invités.</p></div></li>
+</ul></div></section>
+
+<!-- ================= PHOTOS ================= -->
+<style>
+#galerie{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:36px}
+#galerie figure{position:relative;border:4px solid var(--encre);border-radius:22px;overflow:hidden;min-height:200px;background:var(--teal)}
+#galerie figure:first-child{grid-column:span 2;grid-row:span 2}
+#galerie img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#galerie figcaption{position:absolute;inset:auto 0 0;background:var(--creme);border-top:4px solid var(--encre);padding:8px 14px;font-weight:600;line-height:1.3}
+#galerie .vide{background:repeating-linear-gradient(0deg,#e3173f80 0 24px,transparent 0 48px),repeating-linear-gradient(90deg,#e3173f80 0 24px,#fff0 0 48px),#fff}
+#galerie .vide span{display:block;font-weight:400;font-size:15px}
+@media(max-width:860px){#galerie{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#galerie figure:first-child{grid-row:auto;aspect-ratio:1.5}}
+</style>
+<section id="photos" class="band"><div class="in">
+  <h2>Le triporteur en situation</h2>
+  <p class="lead">De quoi imaginer l'ambiance chez vous, dans votre jardin ou devant vos bureaux.</p>
+  <div id="galerie"></div>
+</div></section>
+
+<!-- ================= TARIFS ================= -->
+<style>
+#tarifs{background:var(--teal);color:var(--creme)}
+#tarifs .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(32px,6vw,84px)}
+#tarifs dt{font-size:22px;font-weight:700;margin-top:24px}
+#tarifs dd{max-width:56ch}
+.km{background:var(--creme);color:var(--encre);border:4px solid var(--encre);border-radius:28px;padding:clamp(22px,3vw,38px);align-self:start}
+.km li{display:grid;grid-template-columns:104px minmax(0,1fr) 76px;gap:12px;align-items:center;padding:9px 0;font-weight:600}
+.km i{display:block;height:16px;border-radius:0 99px 99px 0;background:var(--rouge);border:3px solid var(--encre);min-width:16px}
+.km li span:last-child{text-align:right;white-space:nowrap}
+.km h3{margin-bottom:10px}.km .note{margin-top:12px}
+@media(max-width:860px){#tarifs .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.km li{grid-template-columns:92px minmax(0,1fr) 66px;gap:8px}}
+</style>
+<section id="tarifs" class="band"><div class="in">
+  <div>
+    <h2>Un devis pour chaque événement</h2>
+    <p class="lead">Il n'y a pas de prix fixe : tout dépend du nombre d'invités, de la carte choisie et de la distance.</p>
+    <dl>
+      <dt>Un minimum de convives</dt><dd>Comptez environ 30 personnes. En dessous, le déplacement devient difficile à rentabiliser, pour vous comme pour Florent.</dd>
+      <dt>Des frais de déplacement</dt><dd>Ils s'ajoutent à la prestation et varient selon la distance depuis Poitiers. Ils figurent clairement sur le devis.</dd>
+      <dt>Aucune limite de distance</dt><dd>Florent peut venir partout. Pour un trajet long, mieux vaut un groupe plus important, afin de répartir les frais.</dd>
+    </dl>
+  </div>
+  <div class="km"><h3>Plus c'est loin de Poitiers, plus les frais augmentent</h3>
+    <ul>
+      <li><span>Poitiers</span><i style="width:4%"></i><span>Sur place</span></li>
+      <li><span>Tours</span><i style="width:31%"></i><span>105 km</span></li>
+      <li><span>La Rochelle</span><i style="width:41%"></i><span>140 km</span></li>
+      <li><span>Orléans</span><i style="width:63%"></i><span>215 km</span></li>
+      <li><span>Bordeaux</span><i style="width:74%"></i><span>250 km</span></li>
+      <li><span>Paris</span><i style="width:100%"></i><span>340 km</span></li>
+    </ul>
+    <p class="note">Distances approximatives par la route, pour un aller simple.</p>
+  </div>
+</div></section>
+
+<!-- ================= CONTACT ================= -->
+<style>
+#devis .in{max-width:900px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px;margin-top:32px}
+form .l{grid-column:1/-1}
+form label{display:block;font-weight:600;margin-bottom:6px}
+form label small{font-weight:400;font-size:15px}
+input,select,textarea{width:100%;min-height:52px;padding:10px 16px;border:3px solid var(--encre);border-radius:14px;background:#fff;color:var(--encre);font:17px/1.4 Jost,sans-serif}
+textarea{min-height:140px;resize:vertical}
+.ok-rgpd{display:flex;gap:12px;align-items:flex-start}
+.ok-rgpd input{flex:none;width:24px;min-height:24px;height:24px;margin:1px 0 0;accent-color:var(--rouge)}
+form .ok-rgpd label{font-weight:400;margin:0}
+.miel{position:absolute;left:-9999px}
+#etat:not(:empty){padding:14px 18px;border:3px solid var(--encre);border-radius:14px;background:var(--jaune);font-weight:600;max-width:none}
+#etat.ok{background:var(--clair)}
+@media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="devis" class="band"><div class="in">
+  <h2>Parlez-nous de votre événement</h2>
+  <p class="lead">Quelques lignes suffisent. Florent vous répond avec un devis adapté, sans engagement.</p>
+  <form id="formulaire" action="contact.php" method="post">
+    <div><label for="nom">Votre nom</label><input id="nom" name="nom" autocomplete="name" maxlength="100" required></div>
+    <div><label for="email">Votre e-mail</label><input id="email" name="email" type="email" autocomplete="email" maxlength="150" required></div>
+    <div><label for="tel">Téléphone <small>(facultatif)</small></label><input id="tel" name="tel" type="tel" autocomplete="tel" maxlength="30"></div>
+    <div><label for="type">Type d'événement</label><select id="type" name="type"><option>Fête privée</option><option>Mariage</option><option>Événement d'entreprise</option><option>Fête locale ou associative</option><option>Autre</option></select></div>
+    <div><label for="date">Date envisagée <small>(facultatif)</small></label><input id="date" name="date" type="date"></div>
+    <div><label for="convives">Nombre de personnes</label><input id="convives" name="convives" type="number" min="1" max="5000" inputmode="numeric" required></div>
+    <div class="l"><label for="lieu">Ville ou code postal</label><input id="lieu" name="lieu" maxlength="120" required></div>
+    <div class="l"><label for="message">Votre projet</label><textarea id="message" name="message" maxlength="4000" placeholder="Horaires, envies, lieu, allergies à signaler" required></textarea></div>
+    <div class="miel" aria-hidden="true"><label for="site">Ne pas remplir</label><input id="site" name="site" tabindex="-1" autocomplete="off"></div>
+    <div class="l ok-rgpd"><input id="accord" name="accord" type="checkbox" value="oui" required><label for="accord">J'accepte que ces informations soient utilisées pour répondre à ma demande.</label></div>
+    <div class="l"><button class="btn" id="envoyer" type="submit">Envoyer ma demande</button></div>
+    <p class="l" id="etat" role="status"></p>
+  </form>
+</div></section>
+</main>
+
+<!-- ================= PIED DE PAGE ================= -->
+<style>
+footer{background:var(--encre);color:var(--creme);padding:44px max(5vw,18px)}
+footer .in{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:start}
+footer img{border-radius:18px;width:120px}
+footer b{font:700 32px/1.1 "Oleo Script",cursive}
+footer summary{cursor:pointer;padding:10px 0;font-weight:600}footer details p{font-size:15px;margin-bottom:10px}
+@media(max-width:760px){footer .in{grid-template-columns:90px minmax(0,1fr);gap:22px}footer img{width:90px}footer details{grid-column:1/-1}}
+</style>
+<div class="damier" aria-hidden="true"></div>
+<footer><div class="in">
+  <img src="images/logo.jpg" width="120" height="120" loading="lazy" alt="">
+  <div><b>Flo's Diner</b><p>Triporteur à hot dogs, au départ de Poitiers.</p><p><a href="mailto:contact@votre-domaine.fr">contact@votre-domaine.fr</a></p></div>
+  <details><summary>Mentions légales et données personnelles</summary>
+    <p>Éditeur, statut, adresse, SIRET et hébergeur : à compléter avant la mise en ligne.</p>
+    <p>Les informations du formulaire servent uniquement à répondre à votre demande. Elles sont transmises par e-mail et ne sont pas enregistrées sur le site. Vous pouvez demander leur consultation ou leur suppression à l'adresse ci-contre. Ce site n'utilise aucun cookie.</p></details>
+</div></footer>
+
+<script>
+{
+/* ============================================================
+   CONTENU À MODIFIER
+   Pour ajouter une photo : la déposer dans le dossier images/
+   puis écrire son nom, par exemple  photo:'classique.jpg'
+   ============================================================ */
+const HOTDOGS=[
+ {nom:'Le Classique',texte:'Saucisse grillée, ketchup, moutarde douce et oignons frits.',photo:'',sauces:['#c4122f','#ffcb2e'],grains:'#b8722a'},
+ {nom:"L'Orléanais",texte:"Moutarde d'Orléans, cornichons, oignons rouges et persil.",photo:'',sauces:['#d9a01e'],grains:'#5f8f2f'},
+ {nom:'Le Poitevin',texte:'Chabichou du Poitou fondu, oignons confits et éclats de noix.',photo:'',sauces:['#7a3b1c','#fff4d6'],grains:'#8a5a2b'},
+ {nom:'Le New-Yorkais',texte:'Choucroute, moutarde relevée et oignons mijotés à la tomate.',photo:'',sauces:['#f2e6b0','#d9a01e'],grains:'#c4122f'},
+ {nom:'Le Tex-Mex',texte:'Chili de bœuf, cheddar fondu et piments jalapeños.',photo:'',sauces:['#7d2414','#ff9d1f'],grains:'#3f8a34'},
+ {nom:'Le Végé',texte:'Saucisse végétale, chou croquant, pickles et sauce aux herbes.',photo:'',sauces:['#a9cf6a','#fdf1db'],grains:'#c23a7a'}
+];
+const PHOTOS=[
+ {photo:'triporteur.jpg',legende:'Le triporteur prêt à servir'},
+ {photo:'service.jpg',legende:'En plein service'},
+ {photo:'comptoir.jpg',legende:'Le comptoir et la glacière'},
+ {photo:'',legende:'Un mariage'},
+ {photo:'',legende:"Un séminaire d'entreprise"}
+];
+/* ======================= FIN DU CONTENU ======================= */
+
+const $=i=>document.getElementById(i);
+const vague=(y,a)=>{let d=`M88 ${y}`;for(let i=0;i<9;i++)d+=`q12 ${i%2?a:-a} 25 0`;return d};
+const dessin=h=>`<svg viewBox="0 0 400 266" aria-hidden="true"><g transform="rotate(-7 200 140)" stroke="#171513" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#fff" d="M30 176L60 232L346 232L376 176L340 190L60 190Z"/><path stroke="none" fill="#e3173f" d="M66 192h28v18H66zM122 192h28v18h-28zM178 192h28v18h-28zM234 192h28v18h-28zM290 192h28v18h-28zM94 210h28v19H94zM150 210h28v19h-28zM206 210h28v19h-28zM262 210h28v19h-28zM318 210h22v19h-22z"/>
+<rect x="62" y="70" width="276" height="80" rx="40" fill="#e9a24a"/><path stroke="none" fill="#f7cd8a" d="M100 80H300Q318 82 324 92Q300 86 200 86Q100 86 78 92Q84 82 100 80Z"/>
+<rect x="36" y="92" width="328" height="62" rx="31" fill="${h.nom==='Le Végé'?'#b5703c':'#a8361b'}"/><path fill="none" stroke="#ffffff66" stroke-width="6" d="M58 108Q62 103 70 102"/>
+${h.sauces.map((c,i)=>`<path fill="none" stroke-width="${i?17:25}" d="${vague(112+i*2,i?13:9)}"/><path fill="none" stroke="${c}" stroke-width="${i?9:16}" d="${vague(112+i*2,i?13:9)}"/>`).join('')}
+<g fill="${h.grains}" stroke-width="2.5">${[96,128,158,190,222,252,284,302].map((x,i)=>`<rect x="${x}" y="${98+i*7%18}" width="13" height="8" rx="3" transform="rotate(${i*47} ${x+6} ${104+i*7%18})"/>`).join('')}</g>
+<path fill="#f0ad55" d="M58 160Q58 130 92 130H308Q342 130 342 160Q342 204 298 204H102Q58 204 58 160Z"/><path stroke="none" fill="#d98a35" d="M64 172Q74 200 104 200H296Q328 200 337 172Q322 186 290 186H110Q78 186 64 172Z"/><path fill="none" stroke="#fbdca6" stroke-width="7" d="M92 144H262M282 144H292"/></g></svg>`;
+
+$('hotdogs').innerHTML=HOTDOGS.map(h=>`<li><div class="art">${h.photo?`<img src="images/${h.photo}" alt="${h.nom}" loading="lazy">`:dessin(h)}</div><h3>${h.nom}</h3><p>${h.texte}</p></li>`).join('');
+$('galerie').innerHTML=PHOTOS.map(p=>p.photo?`<figure><img src="images/${p.photo}" alt="${p.legende}" loading="lazy"><figcaption>${p.legende}</figcaption></figure>`:`<figure class="vide"><figcaption>${p.legende}<span>Photo à venir</span></figcaption></figure>`).join('');
+
+/* Menu mobile */
+const ouvrir=o=>{$('nav').classList.toggle('ouvert',o);$('menu').setAttribute('aria-expanded',o)};
+$('menu').onclick=()=>ouvrir(!$('nav').classList.contains('ouvert'));
+$('nav').onclick=e=>e.target.closest('a')&&ouvrir(false);
+addEventListener('keydown',e=>e.key==='Escape'&&ouvrir(false));
+
+/* Formulaire */
+const jour=new Date();$('date').min=[jour.getFullYear(),jour.getMonth()+1,jour.getDate()].map(n=>String(n).padStart(2,'0')).join('-');
+$('formulaire').onsubmit=async e=>{
+  e.preventDefault();
+  const f=e.target,b=$('envoyer'),m=$('etat'),dire=(t,ok)=>{m.className=ok?'l ok':'l';m.textContent=t};
+  if(location.protocol==='file:'||/claude/.test(location.hostname))return dire("Ceci est un aperçu : rien n'a été envoyé. Le formulaire fonctionnera une fois le site en ligne.");
+  b.disabled=true;dire('Envoi en cours…');
+  try{
+    const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}),j=await r.json();
+    if(j.ok)f.reset();
+    dire(j.message,j.ok);
+  }catch{dire("Votre demande n'est pas partie. Réessayez, ou écrivez à contact@votre-domaine.fr.")}
+  b.disabled=false;
+};
+}
+</script>
+</body>
+</html>
